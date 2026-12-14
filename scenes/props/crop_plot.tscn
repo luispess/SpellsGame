@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bh5efkn5qfeg5"]
+
+[ext_resource type="Script" uid="uid://5bsdorjsy6oy" path="res://scripts/props/crop_plot.gd" id="1_plot"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plot"]
+size = Vector3(1.35, 0.6, 1.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_soil"]
+size = Vector3(1.25, 0.15, 1.25)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_water"]
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+gravity = Vector3(0, 0.3, 0)
+scale_min = 0.03
+scale_max = 0.07
+color = Color(0.45, 0.92, 1, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wp"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.55, 0.95, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wp"]
+material = SubResource("StandardMaterial3D_wp")
+radial_segments = 6
+rings = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_soil_col"]
+size = Vector3(1.25, 0.16, 1.25)
+
+[node name="CropPlot" type="Area3D" unique_id=875192981]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_plot")
+
+[node name="InteractionShape" type="CollisionShape3D" parent="." unique_id=1039550306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_plot")
+
+[node name="SoilCollision" type="StaticBody3D" parent="." unique_id=3928174651]
+collision_layer = 4
+collision_mask = 0
+
+[node name="SoilColShape" type="CollisionShape3D" parent="SoilCollision" unique_id=3928174652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_soil_col")
+
+[node name="SoilMesh" type="MeshInstance3D" parent="." unique_id=345771945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("BoxMesh_soil")
+
+[node name="PlantRoot" type="Node3D" parent="." unique_id=1455518366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+
+[node name="WaterSparkle" type="GPUParticles3D" parent="." unique_id=2007340806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+emitting = false
+lifetime = 0.9
+process_material = SubResource("ParticleProcessMaterial_water")
+draw_pass_1 = SubResource("SphereMesh_wp")
+
+[node name="IndicatorLabel" type="Label3D" parent="." unique_id=3892147562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+visible = false
+horizontal_alignment = 1
+vertical_alignment = 1

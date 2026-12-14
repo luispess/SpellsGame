@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cfycxoqvr3st8"]
+
+[ext_resource type="Script" uid="uid://co4vi4brpmnwy" path="res://scripts/characters/player_witch.gd" id="1_witch"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_witch"]
+radius = 0.34
+height = 1.45
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.65
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_staff"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.4
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.05
+scale_max = 0.12
+color = Color(0.88, 0.55, 1, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.92, 0.68, 1, 0.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+radial_segments = 6
+rings = 4
+
+[node name="PlayerWitch" type="CharacterBody3D" unique_id=1310099853]
+collision_layer = 2
+collision_mask = 18
+floor_max_angle = 0.872665
+script = ExtResource("1_witch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1252618688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+shape = SubResource("CapsuleShape3D_witch")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1389966673]
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1114639760]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1852692613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_interact")
+
+[node name="StaffBurst" type="GPUParticles3D" parent="." unique_id=638120120]
+emitting = false
+amount = 20
+lifetime = 0.85
+process_material = SubResource("ParticleProcessMaterial_staff")
+draw_pass_1 = SubResource("SphereMesh_spark")

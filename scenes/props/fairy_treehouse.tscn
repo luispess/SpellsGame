@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bxkhvdvrhf13y"]
+
+[ext_resource type="Script" uid="uid://mh8d55p3wdxo" path="res://scripts/props/fairy_treehouse.gd" id="1_ftree"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ftree"]
+height = 3.5
+radius = 0.95
+
+[node name="FairyTreehouse" type="StaticBody3D" unique_id=1517408991]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_ftree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=677833331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("CylinderShape3D_ftree")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=391742244]

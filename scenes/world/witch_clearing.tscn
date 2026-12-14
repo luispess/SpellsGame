@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://btwyqmm85yyme"]
+
+[ext_resource type="Script" uid="uid://dw8c2a7ulrsv4" path="res://scripts/world/witch_clearing.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://osg2da3cojuv" path="res://scripts/systems/isometric_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" uid="uid://b441shf1aj48y" path="res://scenes/props/witch_cottage.tscn" id="3_cottage"]
+[ext_resource type="PackedScene" uid="uid://dfemq8pl7eg3d" path="res://scenes/props/farming_zone.tscn" id="4_farm"]
+[ext_resource type="PackedScene" uid="uid://ddgloxsllfp0k" path="res://scenes/props/rune_bridge.tscn" id="5_bridge"]
+[ext_resource type="PackedScene" uid="uid://cbgl61krm3vw7" path="res://scenes/props/crystal_cluster.tscn" id="6_crystal"]
+[ext_resource type="PackedScene" uid="uid://cjex81glmg2fm" path="res://scenes/props/giant_mushroom.tscn" id="7_mush"]
+[ext_resource type="PackedScene" uid="uid://bxkhvdvrhf13y" path="res://scenes/props/fairy_treehouse.tscn" id="8_ftree"]
+[ext_resource type="PackedScene" uid="uid://dctki22wipghy" path="res://scenes/props/wooden_bench.tscn" id="9_bench"]
+[ext_resource type="PackedScene" uid="uid://cfycxoqvr3st8" path="res://scenes/characters/player_witch.tscn" id="10_witch"]
+[ext_resource type="PackedScene" uid="uid://dmpfcujfm8vow" path="res://scenes/characters/black_cat.tscn" id="11_cat"]
+[ext_resource type="PackedScene" uid="uid://csfx7h4m08scq" path="res://scenes/characters/elder_wizard.tscn" id="12_wizard"]
+[ext_resource type="PackedScene" uid="uid://cfu5tlqv1jdqg" path="res://scenes/characters/fairy_wisp.tscn" id="13_wisp"]
+[ext_resource type="PackedScene" uid="uid://gh7q0rkvktg8" path="res://scenes/ui/mobile_hud.tscn" id="14_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.45, 0.72, 0.88, 1)
+sky_horizon_color = Color(0.88, 0.9, 0.72, 1)
+ground_bottom_color = Color(0.22, 0.34, 0.24, 1)
+ground_horizon_color = Color(0.68, 0.78, 0.62, 1)
+
+[sub_resource type="Sky" id="Sky_clearing"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_clearing"]
+background_mode = 2
+sky = SubResource("Sky_clearing")
+ambient_light_source = 2
+ambient_light_color = Color(0.36, 0.44, 0.48, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.85
+glow_strength = 0.95
+glow_bloom = 0.28
+glow_hdr_threshold = 0.92
+fog_enabled = true
+fog_light_color = Color(0.74, 0.86, 0.78, 1)
+fog_density = 0.012
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(40, 0.5, 36)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fireflies"]
+emission_shape = 3
+emission_box_extents = Vector3(11, 2.2, 8.5)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.45
+gravity = Vector3(0, 0.04, 0)
+scale_min = 0.05
+scale_max = 0.11
+color = Color(1, 0.92, 0.48, 0.95)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ff"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.94, 0.55, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ff"]
+material = SubResource("StandardMaterial3D_ff")
+radial_segments = 6
+rings = 4
+
+[node name="WitchClearing" type="Node3D" unique_id=176477261]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=563641379]
+environment = SubResource("Environment_clearing")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1010235960]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 8, 14, 6)
+light_color = Color(1, 0.91, 0.72, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_mode = 1
+
+[node name="GroundCollision" type="StaticBody3D" parent="." unique_id=1314616547]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision" unique_id=1466358846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="TerrainAndWater" type="Node3D" parent="." unique_id=531969336]
+
+[node name="WitchCottage" parent="." unique_id=1724757494 instance=ExtResource("3_cottage")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 3.6, 0, -4.8)
+
+[node name="FarmingZone" parent="." unique_id=1704790127 instance=ExtResource("4_farm")]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 0.5, 0, 0.5)
+
+[node name="RuneBridge" parent="." unique_id=1507822252 instance=ExtResource("5_bridge")]
+transform = Transform3D(0.788011, 0, 0.615661, 0, 1, 0, -0.615661, 0, 0.788011, -2.5, 0, 5.1)
+
+[node name="FairyTreehouse" parent="." unique_id=2031717518 instance=ExtResource("8_ftree")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -7.2, 0, -5.8)
+
+[node name="WoodenBench" parent="." unique_id=1284545907 instance=ExtResource("9_bench")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -4.5, 0, -1.6)
+
+[node name="CrystalLeftPurple" parent="." unique_id=119820208 instance=ExtResource("6_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 1.8)
+cluster_scale = 1.15
+
+[node name="CrystalRightPurple" parent="." unique_id=1125725850 instance=ExtResource("6_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, 6)
+cluster_scale = 1.25
+
+[node name="CrystalRightCyan" parent="." unique_id=33223089 instance=ExtResource("6_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 4.6)
+crystal_type = "cyan"
+cluster_scale = 1.1
+
+[node name="MushroomBlue" parent="." unique_id=1383866314 instance=ExtResource("7_mush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 5.8)
+mush_scale = 1.2
+
+[node name="MushroomPurple" parent="." unique_id=957488462 instance=ExtResource("7_mush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0, 1.8)
+cap_color = Color(0.68, 0.34, 0.88, 1)
+mush_scale = 1.05
+
+[node name="MushroomAmber" parent="." unique_id=1682864951 instance=ExtResource("7_mush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 2.2)
+cap_color = Color(0.86, 0.54, 0.2, 1)
+mush_scale = 0.9
+
+[node name="PlayerWitch" parent="." unique_id=836150343 instance=ExtResource("10_witch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.05, 1.8)
+
+[node name="BlackCat" parent="." unique_id=1573855754 instance=ExtResource("11_cat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.05, 2.3)
+
+[node name="ElderWizard" parent="." unique_id=255363040 instance=ExtResource("12_wizard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, -2.6)
+
+[node name="FairyYellow" parent="." unique_id=238279208 instance=ExtResource("13_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.4, 0.8)
+wisp_color = Color(1, 0.88, 0.34, 1)
+orbit_radius = 1.9
+follow_player = true
+
+[node name="FairyBlue" parent="." unique_id=159923704 instance=ExtResource("13_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.3, 1.6)
+wisp_color = Color(0.36, 0.84, 1, 1)
+orbit_radius = 2.4
+orbit_speed = 0.9
+
+[node name="FairyPink" parent="." unique_id=472267039 instance=ExtResource("13_wisp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.8, -1.8)
+wisp_color = Color(1, 0.56, 0.84, 1)
+orbit_radius = 2.8
+orbit_speed = 0.65
+
+[node name="IsometricCamera" type="Camera3D" parent="." unique_id=1023949823]
+current = true
+fov = 42.0
+script = ExtResource("2_cam")
+target_path = NodePath("../PlayerWitch")
+
+[node name="FireflyParticles" type="GPUParticles3D" parent="." unique_id=2089539537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+amount = 42
+lifetime = 4.5
+process_material = SubResource("ParticleProcessMaterial_fireflies")
+draw_pass_1 = SubResource("SphereMesh_ff")
+
+[node name="MobileHUD" parent="." unique_id=128307515 instance=ExtResource("14_hud")]

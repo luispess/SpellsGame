@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dmpfcujfm8vow"]
+
+[ext_resource type="Script" uid="uid://csdy71jqdq3b0" path="res://scripts/characters/black_cat.gd" id="1_cat"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cat"]
+radius = 0.28
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cat"]
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 0.9
+initial_velocity_max = 1.6
+gravity = Vector3(0, 0.4, 0)
+scale_min = 0.05
+scale_max = 0.1
+color = Color(1, 0.82, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_catp"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.35, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_catp"]
+material = SubResource("StandardMaterial3D_catp")
+radial_segments = 6
+rings = 4
+
+[node name="BlackCat" type="CharacterBody3D" unique_id=375815409]
+collision_layer = 2
+collision_mask = 5
+floor_max_angle = 0.872665
+script = ExtResource("1_cat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=690939852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+shape = SubResource("SphereShape3D_cat")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=406681984]
+
+[node name="HappyParticles" type="GPUParticles3D" parent="." unique_id=1800193282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+emitting = false
+amount = 10
+lifetime = 0.8
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_cat")
+draw_pass_1 = SubResource("SphereMesh_catp")

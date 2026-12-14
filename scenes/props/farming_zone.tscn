@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dfemq8pl7eg3d"]
+
+[ext_resource type="Script" uid="uid://c4vwflg3p7llv" path="res://scripts/props/farming_zone.gd" id="1_farm"]
+
+[node name="FarmingZone" type="Node3D" unique_id=166670642]
+script = ExtResource("1_farm")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=231973081]
+
+[node name="PlotsRoot" type="Node3D" parent="." unique_id=1148675376]

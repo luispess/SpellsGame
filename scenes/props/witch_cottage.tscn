@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://b441shf1aj48y"]
+
+[ext_resource type="Script" uid="uid://cfaivgi3xw65b" path="res://scripts/props/witch_cottage.gd" id="1_cottage"]
+[ext_resource type="Script" uid="uid://b4n1fy40ydsw2" path="res://scripts/props/alchemy_cauldron.gd" id="2_cauldron"]
+[ext_resource type="Script" uid="uid://bun0l26gjfe63" path="res://scripts/props/cottage_door.gd" id="3_door"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_house"]
+size = Vector3(4.6, 3.2, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tent"]
+size = Vector3(2.8, 2.2, 2.6)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cauldron"]
+height = 1.4
+radius = 0.72
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cauldron_int"]
+radius = 1.65
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_door_int"]
+radius = 1.55
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_purple"]
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.8
+gravity = Vector3(0.15, 0.35, 0)
+scale_min = 0.18
+scale_max = 0.42
+color = Color(0.82, 0.48, 1, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.55)
+
+[sub_resource type="SphereMesh" id="SphereMesh_smoke"]
+material = SubResource("StandardMaterial3D_smoke")
+radial_segments = 8
+rings = 5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cyan"]
+direction = Vector3(0, 1, 0)
+spread = 16.0
+initial_velocity_min = 0.9
+initial_velocity_max = 1.5
+gravity = Vector3(-0.1, 0.35, 0)
+scale_min = 0.14
+scale_max = 0.34
+color = Color(0.32, 0.92, 1, 0.75)
+
+[node name="WitchCottage" type="StaticBody3D" unique_id=1112881768]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_cottage")
+
+[node name="HouseCol" type="CollisionShape3D" parent="." unique_id=273241541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_house")
+
+[node name="TentCol" type="CollisionShape3D" parent="." unique_id=948393988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.1, 1.2)
+shape = SubResource("BoxShape3D_tent")
+
+[node name="CauldronCol" type="CollisionShape3D" parent="." unique_id=282553634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.7, 2.55)
+shape = SubResource("CylinderShape3D_cauldron")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1169588033]
+
+[node name="CauldronInteract" type="Area3D" parent="." unique_id=247821450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.7, 2.55)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_cauldron")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CauldronInteract" unique_id=1711985492]
+shape = SubResource("SphereShape3D_cauldron_int")
+
+[node name="DoorInteract" type="Area3D" parent="." unique_id=550197080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.8, 3.35)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorInteract" unique_id=1278268153]
+shape = SubResource("SphereShape3D_door_int")
+
+[node name="PurpleChimneySmoke" type="GPUParticles3D" parent="." unique_id=1359087747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 6.15, -1)
+amount = 22
+lifetime = 2.4
+process_material = SubResource("ParticleProcessMaterial_purple")
+draw_pass_1 = SubResource("SphereMesh_smoke")
+
+[node name="CyanPipeSmoke" type="GPUParticles3D" parent="." unique_id=622525292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 5.7, 0.65)
+amount = 18
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_cyan")
+draw_pass_1 = SubResource("SphereMesh_smoke")
+
+[node name="CauldronBubbles" type="GPUParticles3D" parent="." unique_id=212215184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.15, 2.55)
+amount = 20
+lifetime = 1.3
+process_material = SubResource("ParticleProcessMaterial_purple")
+draw_pass_1 = SubResource("SphereMesh_smoke")

@@ -1,0 +1,362 @@
+[gd_scene format=3 uid="uid://gh7q0rkvktg8"]
+
+[ext_resource type="Script" uid="uid://bq37pajk2qxsc" path="res://scripts/ui/mobile_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://dictdpc43m4sk" path="res://scripts/ui/virtual_joystick.gd" id="2_joy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16, 0.11, 0.24, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.66, 0.34, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.2, 0.14, 0.3, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.62, 0.92, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_base"]
+bg_color = Color(0.18, 0.13, 0.28, 0.52)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88, 0.72, 0.98, 0.65)
+corner_radius_top_left = 75
+corner_radius_top_right = 75
+corner_radius_bottom_right = 75
+corner_radius_bottom_left = 75
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_knob"]
+bg_color = Color(0.86, 0.56, 1, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.62, 0.95)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
+bg_color = Color(0.32, 0.2, 0.48, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.84, 0.42, 0.95)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[node name="MobileHUD" type="CanvasLayer" unique_id=103788392]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="." unique_id=1399224844]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="Root" unique_id=1046620057]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 490.0
+offset_bottom = 86.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="StardustLabel" type="Label" parent="Root/TopBar" unique_id=1330920971]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = "✦ 35"
+
+[node name="DayLabel" type="Label" parent="Root/TopBar" unique_id=1330920972]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "Dia 1"
+
+[node name="CropsLabel" type="Label" parent="Root/TopBar" unique_id=1462993094]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.86, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "Raiz:1  Flor:1  Mana:0  Tomate:0"
+vertical_alignment = 2
+
+[node name="BagButton" type="Button" parent="Root" unique_id=1574149911]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "Mochila & Loja"
+
+[node name="VirtualJoystick" type="Control" parent="Root" unique_id=1011207907]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -196.0
+offset_right = 204.0
+offset_bottom = -16.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+
+[node name="BaseRing" type="Panel" parent="Root/VirtualJoystick" unique_id=540382313]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -72.0
+offset_right = 72.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_base")
+
+[node name="Knob" type="Panel" parent="Root/VirtualJoystick/BaseRing" unique_id=1136205897]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 42.0
+offset_right = 102.0
+offset_bottom = 102.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_knob")
+
+[node name="Hotbar" type="HBoxContainer" parent="Root" unique_id=1057293488]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -94.0
+offset_right = 256.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Slot0" type="Button" parent="Root/Hotbar" unique_id=831042969]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "1. Cajado"
+
+[node name="Slot1" type="Button" parent="Root/Hotbar" unique_id=1063657782]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "2. Raiz Lunar"
+
+[node name="Slot2" type="Button" parent="Root/Hotbar" unique_id=2024180032]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "3. Flor Estelar"
+
+[node name="Slot3" type="Button" parent="Root/Hotbar" unique_id=1935278926]
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "4. Erva Mana"
+
+[node name="ActionButton" type="Button" parent="Root" unique_id=2012954236]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -156.0
+offset_top = -158.0
+offset_right = -26.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "Magia"
+
+[node name="DialoguePanel" type="PanelContainer" parent="Root" unique_id=1072333046]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = 60.0
+offset_right = 310.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Root/DialoguePanel" unique_id=1785423975]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="Root/DialoguePanel/VBox" unique_id=333210943]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.42, 1)
+theme_override_font_sizes/font_size = 18
+text = "Mago Ancião"
+
+[node name="DialogueText" type="Label" parent="Root/DialoguePanel/VBox" unique_id=1793076190]
+custom_minimum_size = Vector2(560, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="NextBtn" type="Button" parent="Root/DialoguePanel/VBox" unique_id=2007816766]
+custom_minimum_size = Vector2(130, 38)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Continuar"
+
+[node name="AlchemyPanel" type="PanelContainer" parent="Root" unique_id=1680207613]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -170.0
+offset_right = 280.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Root/AlchemyPanel" unique_id=470567636]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Root/AlchemyPanel/VBox" unique_id=2133434412]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.62, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Caldeirão de Alquimia"
+
+[node name="RecipesBox" type="VBoxContainer" parent="Root/AlchemyPanel/VBox" unique_id=1987568576]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CloseBtn" type="Button" parent="Root/AlchemyPanel/VBox" unique_id=217742118]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Fechar"
+
+[node name="BagPanel" type="PanelContainer" parent="Root" unique_id=1089823911]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -180.0
+offset_right = 310.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Root/BagPanel" unique_id=1824337816]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Root/BagPanel/VBox" unique_id=1640170611]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mochila da Bruxinha & Loja de Sementes"
+
+[node name="BagBox" type="VBoxContainer" parent="Root/BagPanel/VBox" unique_id=44845431]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CloseBtn" type="Button" parent="Root/BagPanel/VBox" unique_id=806420041]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Fechar"
+
+[node name="ToastPanel" type="PanelContainer" parent="Root" unique_id=1196557338]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 24.0
+offset_right = 220.0
+offset_bottom = 72.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ToastLabel" type="Label" parent="Root/ToastPanel" unique_id=522351129]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="Root" unique_id=2014332907]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.06, 0.18, 1)

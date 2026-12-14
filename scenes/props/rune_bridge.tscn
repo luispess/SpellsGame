@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ddgloxsllfp0k"]
+
+[ext_resource type="Script" uid="uid://i4dpdrh8vn51" path="res://scripts/props/rune_bridge.gd" id="1_bridge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deck"]
+size = Vector3(4.2, 0.25, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rail"]
+size = Vector3(4, 0.65, 0.22)
+
+[node name="RuneBridge" type="StaticBody3D" unique_id=325294458]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_bridge")
+
+[node name="DeckCol" type="CollisionShape3D" parent="." unique_id=1449517426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("BoxShape3D_deck")
+
+[node name="RailNorth" type="StaticBody3D" parent="." unique_id=593741514]
+collision_layer = 5
+collision_mask = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -1.05)
+
+[node name="RailNorthCol" type="CollisionShape3D" parent="RailNorth" unique_id=1449517427]
+shape = SubResource("BoxShape3D_rail")
+
+[node name="RailSouth" type="StaticBody3D" parent="." unique_id=1352955691]
+collision_layer = 5
+collision_mask = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 1.05)
+
+[node name="RailSouthCol" type="CollisionShape3D" parent="RailSouth" unique_id=1449517428]
+shape = SubResource("BoxShape3D_rail")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=2057725306]

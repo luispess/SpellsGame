@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://csfx7h4m08scq"]
+
+[ext_resource type="Script" uid="uid://bn3g6s0ndqb8d" path="res://scripts/characters/elder_wizard.gd" id="1_wizard"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wiz"]
+height = 1.6
+radius = 0.45
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wiz_int"]
+radius = 1.35
+
+[node name="ElderWizard" type="StaticBody3D" unique_id=1977014045]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_wizard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1132446326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_wiz")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1652777265]
+
+[node name="InteractTrigger" type="Area3D" parent="." unique_id=900084889]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractTrigger" unique_id=1633265347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("SphereShape3D_wiz_int")
